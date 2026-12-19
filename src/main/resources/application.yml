@@ -1,0 +1,15 @@
+iridium:
+  server:
+    host: 0.0.0.0
+    port: 8080
+  openapi:
+    path: /api-docs
+    title: Task Manager API
+    version: 27.0.0
+  actuator:
+    health-details: true
+
+tasks:
+  maxTasks: 100
+  defaultPriority: MEDIUM
+  seedSampleData: true
