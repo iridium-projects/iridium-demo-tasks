@@ -7,6 +7,7 @@ import cc.asylum.iridium.demo.tasks.model.TaskListResponse;
 import cc.asylum.iridium.demo.tasks.model.UpdateTaskRequest;
 import cc.asylum.iridium.demo.tasks.service.TaskService;
 import cc.asylum.iridium.validation.Valid;
+import cc.asylum.iridium.web.controller.Blocking;
 import cc.asylum.iridium.web.controller.Produces;
 import cc.asylum.iridium.web.controller.RestController;
 import cc.asylum.iridium.web.controller.mapping.DELETE;
@@ -158,6 +159,7 @@ public final class TaskController {
           })
   })
   @POST
+  @Blocking
   public Response<?> create(final @Valid @RequestBody CreateTaskRequest request) {
     return tasks.create(request)
         .<Response<?>>map(created -> Response.created("/api/tasks/" + created.id()).body(created))
@@ -186,6 +188,7 @@ public final class TaskController {
           })
   })
   @PUT
+  @Blocking
   public Response<?> update(final @Valid @RequestBody UpdateTaskRequest request) {
     return tasks.update(request)
         .<Response<?>>map(Response::ok)

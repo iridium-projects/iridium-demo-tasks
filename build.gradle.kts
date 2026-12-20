@@ -6,8 +6,6 @@ group = "cc.asylum.iridium.demo.tasks"
 version = "27.0.0"
 
 dependencies {
-    implementation("cc.asylum:iridium-event")
-    annotationProcessor("cc.asylum:iridium-event")
     implementation("cc.asylum:iridium-openapi")
     implementation("cc.asylum:iridium-actuator")
 
