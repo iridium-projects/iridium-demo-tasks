@@ -7,7 +7,7 @@ version = "27.0.0"
 
 iridium {
     openApi {
-        inputSpec.set(layout.projectDirectory.file("src/main/openapi/tasks-api.yaml"))
+        inputSpec.set(layout.projectDirectory.file("src/main/resources/openapi/tasks-api.yaml"))
         basePackage.set("cc.asylum.iridium.demo.tasks")
         openApiAnnotations.set(true)
     }
