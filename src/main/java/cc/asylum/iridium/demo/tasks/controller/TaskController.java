@@ -1,5 +1,6 @@
 package cc.asylum.iridium.demo.tasks.controller;
 
+import cc.asylum.iridium.core.component.Component;
 import cc.asylum.iridium.demo.tasks.api.TasksApi;
 import cc.asylum.iridium.demo.tasks.model.ApiError;
 import cc.asylum.iridium.demo.tasks.model.CreateTaskRequest;
@@ -14,6 +15,7 @@ import java.util.Optional;
 /**
  * Implementation of the generated {@link TasksApi} controller interface.
  */
+@Component
 public final class TaskController implements TasksApi {
 
   private final TaskService tasks;

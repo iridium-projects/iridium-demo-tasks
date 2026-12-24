@@ -1,5 +1,6 @@
 package cc.asylum.iridium.demo.tasks.controller;
 
+import cc.asylum.iridium.core.component.Component;
 import cc.asylum.iridium.demo.tasks.api.AuditApi;
 import cc.asylum.iridium.demo.tasks.event.TaskAuditListener;
 import cc.asylum.iridium.demo.tasks.model.AuditEntry;
@@ -10,6 +11,7 @@ import java.util.List;
 /**
  * Implementation of the generated {@link AuditApi} controller interface.
  */
+@Component
 public final class AuditController implements AuditApi {
 
   private final TaskAuditListener audit;
