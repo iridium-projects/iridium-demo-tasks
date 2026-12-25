@@ -1,12 +1,12 @@
-package cc.asylum.iridium.demo.tasks.middleware;
+package io.iridium4j.demo.tasks.middleware;
 
-import cc.asylum.iridium.core.component.Component;
-import cc.asylum.iridium.demo.tasks.model.FieldViolation;
-import cc.asylum.iridium.demo.tasks.model.ValidationErrorResponse;
-import cc.asylum.iridium.validation.ConstraintViolation;
-import cc.asylum.iridium.web.middleware.Middleware;
-import cc.asylum.iridium.web.router.Request;
-import cc.asylum.iridium.web.response.Response;
+import io.iridium4j.core.component.Component;
+import io.iridium4j.demo.tasks.model.FieldViolation;
+import io.iridium4j.demo.tasks.model.ValidationErrorResponse;
+import io.iridium4j.validation.ConstraintViolation;
+import io.iridium4j.web.middleware.Middleware;
+import io.iridium4j.web.router.Request;
+import io.iridium4j.web.response.Response;
 import java.util.List;
 import java.util.UUID;
 import org.slf4j.Logger;

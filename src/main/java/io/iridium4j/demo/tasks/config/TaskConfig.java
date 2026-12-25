@@ -1,7 +1,7 @@
-package cc.asylum.iridium.demo.tasks.config;
+package io.iridium4j.demo.tasks.config;
 
-import cc.asylum.iridium.config.ConfigurationProperties;
-import cc.asylum.iridium.config.Default;
+import io.iridium4j.config.ConfigurationProperties;
+import io.iridium4j.config.Default;
 
 /**
  * Application-level task manager settings bound from the {@code tasks} prefix.

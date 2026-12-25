@@ -1,14 +1,14 @@
-package cc.asylum.iridium.demo.tasks.controller;
+package io.iridium4j.demo.tasks.controller;
 
-import cc.asylum.iridium.core.component.Component;
-import cc.asylum.iridium.demo.tasks.api.TasksApi;
-import cc.asylum.iridium.demo.tasks.model.ApiError;
-import cc.asylum.iridium.demo.tasks.model.CreateTaskRequest;
-import cc.asylum.iridium.demo.tasks.model.Task;
-import cc.asylum.iridium.demo.tasks.model.TaskListResponse;
-import cc.asylum.iridium.demo.tasks.model.UpdateTaskRequest;
-import cc.asylum.iridium.demo.tasks.service.TaskService;
-import cc.asylum.iridium.web.response.Response;
+import io.iridium4j.core.component.Component;
+import io.iridium4j.demo.tasks.api.TasksApi;
+import io.iridium4j.demo.tasks.model.ApiError;
+import io.iridium4j.demo.tasks.model.CreateTaskRequest;
+import io.iridium4j.demo.tasks.model.Task;
+import io.iridium4j.demo.tasks.model.TaskListResponse;
+import io.iridium4j.demo.tasks.model.UpdateTaskRequest;
+import io.iridium4j.demo.tasks.service.TaskService;
+import io.iridium4j.web.response.Response;
 import java.util.List;
 import java.util.Optional;
 

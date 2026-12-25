@@ -1,6 +1,6 @@
-package cc.asylum.iridium.demo.tasks.event;
+package io.iridium4j.demo.tasks.event;
 
-import cc.asylum.iridium.event.Event;
+import io.iridium4j.event.Event;
 
 /**
  * In-process event published whenever a task is created, updated, completed, or deleted.

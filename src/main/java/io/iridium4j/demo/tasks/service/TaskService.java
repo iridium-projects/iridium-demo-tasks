@@ -1,12 +1,12 @@
-package cc.asylum.iridium.demo.tasks.service;
+package io.iridium4j.demo.tasks.service;
 
-import cc.asylum.iridium.core.component.Service;
-import cc.asylum.iridium.demo.tasks.config.TaskConfig;
-import cc.asylum.iridium.demo.tasks.event.TaskChangedEvent;
-import cc.asylum.iridium.demo.tasks.model.CreateTaskRequest;
-import cc.asylum.iridium.demo.tasks.model.Task;
-import cc.asylum.iridium.demo.tasks.model.UpdateTaskRequest;
-import cc.asylum.iridium.event.EventBus;
+import io.iridium4j.core.component.Service;
+import io.iridium4j.demo.tasks.config.TaskConfig;
+import io.iridium4j.demo.tasks.event.TaskChangedEvent;
+import io.iridium4j.demo.tasks.model.CreateTaskRequest;
+import io.iridium4j.demo.tasks.model.Task;
+import io.iridium4j.demo.tasks.model.UpdateTaskRequest;
+import io.iridium4j.event.EventBus;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

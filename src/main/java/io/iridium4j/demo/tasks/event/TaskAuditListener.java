@@ -1,8 +1,8 @@
-package cc.asylum.iridium.demo.tasks.event;
+package io.iridium4j.demo.tasks.event;
 
-import cc.asylum.iridium.core.component.Component;
-import cc.asylum.iridium.demo.tasks.model.AuditEntry;
-import cc.asylum.iridium.event.Subscribe;
+import io.iridium4j.core.component.Component;
+import io.iridium4j.demo.tasks.model.AuditEntry;
+import io.iridium4j.event.Subscribe;
 import java.util.ArrayList;
 import java.util.Deque;
 import java.util.List;

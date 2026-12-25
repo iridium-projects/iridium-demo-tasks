@@ -1,9 +1,9 @@
-package cc.asylum.iridium.demo.tasks.health;
+package io.iridium4j.demo.tasks.health;
 
-import cc.asylum.iridium.actuator.health.Health;
-import cc.asylum.iridium.actuator.health.HealthIndicator;
-import cc.asylum.iridium.core.component.Component;
-import cc.asylum.iridium.demo.tasks.service.TaskService;
+import io.iridium4j.actuator.health.Health;
+import io.iridium4j.actuator.health.HealthIndicator;
+import io.iridium4j.core.component.Component;
+import io.iridium4j.demo.tasks.service.TaskService;
 
 /**
  * Actuator health indicator reporting in-memory task store capacity and utilization.

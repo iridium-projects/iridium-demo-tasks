@@ -1,11 +1,11 @@
-package cc.asylum.iridium.demo.tasks.controller;
+package io.iridium4j.demo.tasks.controller;
 
-import cc.asylum.iridium.core.component.Component;
-import cc.asylum.iridium.demo.tasks.api.AuditApi;
-import cc.asylum.iridium.demo.tasks.event.TaskAuditListener;
-import cc.asylum.iridium.demo.tasks.model.AuditEntry;
-import cc.asylum.iridium.demo.tasks.model.AuditListResponse;
-import cc.asylum.iridium.web.response.Response;
+import io.iridium4j.core.component.Component;
+import io.iridium4j.demo.tasks.api.AuditApi;
+import io.iridium4j.demo.tasks.event.TaskAuditListener;
+import io.iridium4j.demo.tasks.model.AuditEntry;
+import io.iridium4j.demo.tasks.model.AuditListResponse;
+import io.iridium4j.web.response.Response;
 import java.util.List;
 
 /**
