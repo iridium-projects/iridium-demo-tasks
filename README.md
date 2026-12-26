@@ -9,7 +9,7 @@ A full-featured REST API example built with **Iridium** ("Hardwired Java"), show
 - **HTTP Routing & Binding** (`@RestController`, `@GET`, `@POST`, `@PUT`, `@PATCH`, `@DELETE`, `@PathVariable`, `@RequestParam`, `@RequestBody`)
 - **Validation & Sanitization** (`@Valid`, `@NotBlank`, `@Size`, `@Min`, `@Pattern`, `@EscapeHtml`)
 - **JSON & XML Serialization** (`@Serializable({ JSON, XML })` + `@Produces(ResponseType.XML)`)
-- **Middleware** (`RequestLoggingMiddleware` adding `X-Request-Id` and `X-Response-Time-Ms`)
+- **Middleware** (`RequestLoggingMiddlewareHandler` adding `X-Request-Id` and `X-Response-Time-Ms`)
 - **In-Process Events** (`@Event` `TaskChangedEvent`, `EventBus`, `@Subscribe` `TaskAuditListener`)
 - **OpenAPI & Swagger UI** (`@OpenApiTag`, `@OpenApi`, served at `/api-docs` and `/api-docs/openapi.json`)
 - **Actuator** (`/actuator/health`, `/actuator/info`, `/actuator/metrics`, plus custom `TaskStoreHealthIndicator`)

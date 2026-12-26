@@ -39,8 +39,9 @@ public final class TaskService {
   public TaskService(final TaskConfig config, final EventBus eventBus) {
     this.config = config;
     this.eventBus = eventBus;
+
     if (config.seedSampleData()) {
-      seed();
+      this.seed();
     }
   }
 
@@ -51,6 +52,7 @@ public final class TaskService {
    * @param priority optional priority filter (case-insensitive)
    * @return matching tasks ordered by ID ascending
    */
+  @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
   public List<Task> list(final Optional<Boolean> completed, final Optional<String> priority) {
     return store.values().stream()
         .filter(task -> completed.map(flag -> task.completed() == flag).orElse(true))
@@ -79,10 +81,12 @@ public final class TaskService {
     if (store.size() >= config.maxTasks()) {
       return Optional.empty();
     }
+
     final long id = idSequence.incrementAndGet();
     final String priority = request.priority() == null || request.priority().isBlank()
         ? config.defaultPriority()
         : request.priority();
+
     final String description = request.description() == null ? "" : request.description();
     final Task task = new Task(
         id,
@@ -91,8 +95,9 @@ public final class TaskService {
         priority,
         false,
         Instant.now().toString());
+
     store.put(id, task);
-    publish("CREATED", task);
+    this.publish("CREATED", task);
     return Optional.of(task);
   }
 
@@ -107,9 +112,11 @@ public final class TaskService {
     if (existing == null) {
       return Optional.empty();
     }
+
     final String priority = request.priority() == null || request.priority().isBlank()
         ? existing.priority()
         : request.priority();
+
     final String description = request.description() == null ? "" : request.description();
     final Task updated = new Task(
         existing.id(),
@@ -118,8 +125,9 @@ public final class TaskService {
         priority,
         request.completed(),
         existing.createdAt());
+
     store.put(updated.id(), updated);
-    publish("UPDATED", updated);
+    this.publish("UPDATED", updated);
     return Optional.of(updated);
   }
 
@@ -134,6 +142,7 @@ public final class TaskService {
     if (existing == null) {
       return Optional.empty();
     }
+
     final Task completed = new Task(
         existing.id(),
         existing.title(),
@@ -141,8 +150,9 @@ public final class TaskService {
         existing.priority(),
         true,
         existing.createdAt());
+
     store.put(id, completed);
-    publish("COMPLETED", completed);
+    this.publish("COMPLETED", completed);
     return Optional.of(completed);
   }
 
@@ -157,7 +167,8 @@ public final class TaskService {
     if (removed == null) {
       return false;
     }
-    publish("DELETED", removed);
+
+    this.publish("DELETED", removed);
     return true;
   }
 
@@ -200,6 +211,7 @@ public final class TaskService {
     if (eventBus == null) {
       return;
     }
+
     eventBus.publish(new TaskChangedEvent(
             action,
             task.id(),
