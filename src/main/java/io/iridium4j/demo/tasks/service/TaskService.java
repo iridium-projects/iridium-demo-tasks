@@ -1,5 +1,6 @@
 package io.iridium4j.demo.tasks.service;
 
+import io.iridium4j.core.component.Inject;
 import io.iridium4j.core.component.Service;
 import io.iridium4j.demo.tasks.config.TaskConfig;
 import io.iridium4j.demo.tasks.event.TaskChangedEvent;
@@ -7,6 +8,7 @@ import io.iridium4j.demo.tasks.model.CreateTaskRequest;
 import io.iridium4j.demo.tasks.model.Task;
 import io.iridium4j.demo.tasks.model.UpdateTaskRequest;
 import io.iridium4j.event.EventBus;
+import lombok.extern.slf4j.Slf4j;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -20,10 +22,9 @@ import java.util.concurrent.atomic.AtomicLong;
 /**
  * In-memory task store and business logic service.
  */
+@Slf4j
 @Service
 public final class TaskService {
-
-  private static final Logger LOG = LoggerFactory.getLogger(TaskService.class);
 
   private final TaskConfig config;
   private final EventBus eventBus;
@@ -36,6 +37,7 @@ public final class TaskService {
    * @param config task manager configuration
    * @param eventBus in-process event bus for publishing task lifecycle events
    */
+  @Inject
   public TaskService(final TaskConfig config, final EventBus eventBus) {
     this.config = config;
     this.eventBus = eventBus;
@@ -217,6 +219,6 @@ public final class TaskService {
             task.id(),
             task.title(),
             Instant.now().toString()))
-        .ifErr(err -> LOG.warn("Failed to publish task event {}: {}", action, err.getMessage()));
+        .ifErr(err -> log.warn("Failed to publish task event {}: {}", action, err.getMessage()));
   }
 }

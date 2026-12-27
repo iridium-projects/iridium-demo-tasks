@@ -39,7 +39,12 @@ public final class RequestLoggingMiddlewareHandler implements MiddlewareHandler 
     final long elapsedMs = (System.nanoTime() - startNanos) / 1_000_000L;
 
     log.info("[{}] {} {} -> {} ({} ms)",
-      requestId, request.method(), request.path(), response.status(), elapsedMs);
+      requestId,
+      request.method(),
+      request.path(),
+      response.status(),
+      elapsedMs
+    );
 
     final Response.BodyBuilder builder = Response.status(response.status())
       .responseType(response.responseType());

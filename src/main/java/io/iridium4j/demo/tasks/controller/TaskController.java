@@ -1,6 +1,7 @@
 package io.iridium4j.demo.tasks.controller;
 
 import io.iridium4j.core.component.Component;
+import io.iridium4j.core.component.Inject;
 import io.iridium4j.demo.tasks.api.TasksApi;
 import io.iridium4j.demo.tasks.model.ApiError;
 import io.iridium4j.demo.tasks.model.CreateTaskRequest;
@@ -25,6 +26,7 @@ public final class TaskController implements TasksApi {
    *
    * @param tasks the task service
    */
+  @Inject
   public TaskController(final TaskService tasks) {
     this.tasks = tasks;
   }
