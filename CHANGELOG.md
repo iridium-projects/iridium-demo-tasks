@@ -26,4 +26,9 @@ and this project uses **Feature-driven Calendar Versioning** (`YY.RELEASE.PATCH`
 
 ### Fixed
 
+- Fixed `TaskService.list` to compare boxed `Task.completed()` values with `flag.equals(task.completed())` instead of reference equality (`==`) (`MED-17`).
+
 ### Security
+
+- Preserved multi-value response headers (such as multiple `Set-Cookie` headers) in `RequestLoggingMiddlewareHandler` using `Response.withHeader(...)` and `Response.headerMap()` instead of collapsing headers through `Response.headers()` (`LOW-32`).
+- Documented the default-off opt-in actuator flags (`iridium.actuator.info-enabled` and `iridium.actuator.metrics-enabled`) for `/actuator/info` and `/actuator/metrics` in `README.md`.

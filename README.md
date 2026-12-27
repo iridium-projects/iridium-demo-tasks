@@ -12,7 +12,7 @@ A full-featured REST API example built with **Iridium** ("Hardwired Java"), show
 - **Middleware** (`RequestLoggingMiddlewareHandler` adding `X-Request-Id` and `X-Response-Time-Ms`)
 - **In-Process Events** (`@Event` `TaskChangedEvent`, `EventBus`, `@Subscribe` `TaskAuditListener`)
 - **OpenAPI & Swagger UI** (`@OpenApiTag`, `@OpenApi`, served at `/api-docs` and `/api-docs/openapi.json`)
-- **Actuator** (`/actuator/health`, `/actuator/info`, `/actuator/metrics`, plus custom `TaskStoreHealthIndicatorHandler`)
+- **Actuator** (`/actuator/health` enabled by default plus custom `TaskStoreHealthIndicatorHandler`; `/actuator/info` and `/actuator/metrics` are disabled by default and opt-in via `iridium.actuator.info-enabled=true` and `iridium.actuator.metrics-enabled=true`)
 
 ## Requirements
 
@@ -74,8 +74,11 @@ curl -i -X DELETE "http://localhost:8080/api/tasks/1"
 # Inspect async audit log (populated via EventBus)
 curl "http://localhost:8080/api/audit"
 
-# Actuator health, info, and metrics
+# Actuator health (enabled by default)
 curl "http://localhost:8080/actuator/health"
+
+# Optional actuator endpoints (disabled by default; enable with
+# iridium.actuator.info-enabled=true and iridium.actuator.metrics-enabled=true)
 curl "http://localhost:8080/actuator/info"
 curl "http://localhost:8080/actuator/metrics"
 

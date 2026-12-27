@@ -9,8 +9,6 @@ import io.iridium4j.demo.tasks.model.Task;
 import io.iridium4j.demo.tasks.model.UpdateTaskRequest;
 import io.iridium4j.event.EventBus;
 import lombok.extern.slf4j.Slf4j;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import java.time.Instant;
 import java.util.Comparator;
@@ -57,7 +55,7 @@ public final class TaskService {
   @SuppressWarnings("OptionalUsedAsFieldOrParameterType")
   public List<Task> list(final Optional<Boolean> completed, final Optional<String> priority) {
     return store.values().stream()
-        .filter(task -> completed.map(flag -> task.completed() == flag).orElse(true))
+        .filter(task -> completed.map(flag -> flag.equals(task.completed())).orElse(true))
         .filter(task -> priority.map(p -> task.priority().equalsIgnoreCase(p)).orElse(true))
         .sorted(Comparator.comparingLong(Task::id))
         .toList();

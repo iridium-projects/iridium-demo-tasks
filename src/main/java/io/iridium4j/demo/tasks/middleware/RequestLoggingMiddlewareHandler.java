@@ -4,7 +4,6 @@ import io.iridium4j.core.component.Middleware;
 import io.iridium4j.demo.tasks.model.FieldViolation;
 import io.iridium4j.demo.tasks.model.ValidationErrorResponse;
 import io.iridium4j.validation.ConstraintViolation;
-import io.iridium4j.web.controller.Blocking;
 import io.iridium4j.web.middleware.MiddlewareHandler;
 import io.iridium4j.web.router.Request;
 import io.iridium4j.web.response.Response;
@@ -46,20 +45,28 @@ public final class RequestLoggingMiddlewareHandler implements MiddlewareHandler 
       elapsedMs
     );
 
+    final Object originalBody = response.body();
+    final Object formattedBody = this.formatBody(originalBody);
+    final String elapsedHeader = Long.toString(elapsedMs);
+
+    if (formattedBody == originalBody) {
+      return response
+        .withHeader(REQUEST_ID_HEADER, requestId)
+        .withHeader(RESPONSE_TIME_HEADER, elapsedHeader);
+    }
+
     final Response.BodyBuilder builder = Response.status(response.status())
-      .responseType(response.responseType());
+      .responseType(response.responseType())
+      .headers(response.headerMap())
+      .header(REQUEST_ID_HEADER, requestId)
+      .header(RESPONSE_TIME_HEADER, elapsedHeader);
 
-    response.headers().forEach(builder::header);
-    builder.header(REQUEST_ID_HEADER, requestId);
-    builder.header(RESPONSE_TIME_HEADER, Long.toString(elapsedMs));
-
-    final Object body = formatBody(response.body());
-    return body == null
+    return formattedBody == null
       ? builder.build()
-      : builder.body(body);
+      : builder.body(formattedBody);
   }
 
-  private static Object formatBody(final Object body) {
+  private Object formatBody(final Object body) {
     if (body instanceof List<?> list
       && !list.isEmpty()
       && list.getFirst() instanceof ConstraintViolation) {
